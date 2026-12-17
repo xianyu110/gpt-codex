@@ -6,7 +6,7 @@
 
 一纸禁令让 Claude 对中国地区的封锁更加严格；**价格高、易封号**，让 **Claude Code** 的使用门槛持续走高。
 
-![image-20250908130649877](assets/images/1774358223960_image.png)
+![image-20250908130649877](https://upload.maynor1024.live/file/1797485375877_1774358223960_image.png)
 
 与此同时，**Codex** 正在快速推进对接：
 
@@ -30,7 +30,7 @@
 2. **获取 Codex 套餐**（不限量）：[https://agi.maynor1024.live/list/#/shop](https://agi.maynor1024.live/list/#/shop)
    **一个月仅需 80 元**，**无需魔法**即可使用。
 
-   ![image-20250908122624219](assets/images/1774358277038_image.png)
+   ![image-20250908122624219](https://upload.maynor1024.live/file/1797485453587_1774358277038_image.png)
 
 3. **安装 Node.js ≥ 18**
 
@@ -43,7 +43,7 @@ node -v   # 检查 Node 版本
 npm i -g @openai/codex  # 安装 Codex CLI
 ```
 
-![image-20250908124545993](assets/images/1774358257887_image.png)
+![image-20250908124545993](https://upload.maynor1024.live/file/1797485424252_1774358257887_image.png)
 
 **设置环境变量：**
 
@@ -68,7 +68,7 @@ echo 'export OPENAI_API_KEY="你的API密钥"' >> ~/.bash_profile
 source ~/.bash_profile
 ```
 
-![image-20250908124841124](assets/images/1774358260172_image.png)
+![image-20250908124841124](https://upload.maynor1024.live/file/1797485424565_1774358260172_image.png)
 
 ---
 
@@ -78,14 +78,14 @@ source ~/.bash_profile
 codex  # 定义你的模型
 ```
 
-![图片](assets/images/1774358235775_image.png)
+![图片](https://upload.maynor1024.live/file/1797485390191_1774358235775_image.png)
 
 **选择建议（强烈推荐选第 1 个）：**
 
 * **选项 1（Full Access）**：Codex 可在 **/root 目录直接执行命令或修改文件**，**无需逐次确认**。**效率最高**。
 * **选项 2（Ask for Approval）**：每次**改文件 / 执行命令**都会**先询问确认**，**安全性更高**，适合在生产机或关键目录操作。
 
-![image-20250908124941369](assets/images/1774358281596_image.png)
+![image-20250908124941369](https://upload.maynor1024.live/file/1797485456724_1774358281596_image.png)
 
 ---
 
@@ -93,7 +93,7 @@ codex  # 定义你的模型
 
 进入 **OpenAI Codex CLI** 交互界面后即可开干。
 
-![图片](assets/images/1774358264919_image.png)
+![图片](https://upload.maynor1024.live/file/1797485441751_1774358264919_image.png)
 
 界面提供了几条**常用命令**（**直接对话也可以直接输入消息**）：
 
@@ -109,18 +109,18 @@ codex  # 定义你的模型
 > `disable_response_storage = true`
 > 这样可**禁用响应存储**，进一步提升**隐私与安全**。
 
-![image-20250908125158662](assets/images/1774358287646_image.png)
+![image-20250908125158662](https://upload.maynor1024.live/file/1797485472598_1774358287646_image.png)
 
-![image-20250908125239367](assets/images/1774358293804_image.png)
+![image-20250908125239367](https://upload.maynor1024.live/file/1797485477387_1774358293804_image.png)
 
-![image-20250908130351652](assets/images/1774358309454_image.png)
+![image-20250908130351652](https://upload.maynor1024.live/file/1797485510293_1774358309454_image.png)
 
 **常见坑位 & 解决：**
 
 * **极少数 npm 包拉不下来**：在 `AGENTS.md` 写死
   `registry=https://registry.npmmirror.com/`，**一劳永逸**。
 
-![图片](assets/images/1774358312531_image.png)
+![图片](https://upload.maynor1024.live/file/1797485513664_1774358312531_image.png)
 
 ---
 
@@ -130,7 +130,7 @@ codex  # 定义你的模型
 * **AI 生成代码**主要集中在 **单元测试 / 低风险重构 / 脚手架搭建** 三大场景，**平均节省 22% 工时**。
 * **Gartner 预测**：**2026 年**软件团队将有 **50% 的代码行由 AI 产出**。不使用 AI，**就像程序员不用 Git**——**没人敢要**。
 
-![图片](assets/images/1774358297085_image.png)
+![图片](https://upload.maynor1024.live/file/1797485505255_1774358297085_image.png)
 
 ---
 
