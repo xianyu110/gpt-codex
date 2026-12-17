@@ -1,6 +1,6 @@
 # 写给 Codex 小白用户的全网最详细教程：从 0 到 1，把 Codex 真正用起来
 
-**更新时间：2026-04-27**
+**更新时间：2026-12-17**
 **作者：MaynorAI**
 
 如果你最近经常刷到 **Codex**，但又总觉得它离自己很远，这篇文章就是写给你的。
@@ -27,7 +27,7 @@
 - **README 里的图片全部保留，不省略**
 - **重点信息全部加粗，阅读更省力**
 - **能做成表格的尽量做成表格**
-- **补充 GPT-5.6 Sol / Terra / Luna 的最新官方信息**
+- **补充 GPT-5.6 Sol / Terra / Luna 的最新官方信息，并跟进 2026-12 最新旗舰 GPT-6.3 Astra**
 
 > **真正写给 Codex 小白用户、能从认知到上手一口气讲清楚的长文**
 
@@ -76,7 +76,7 @@
 | 特性 | Codex | Claude Code |
 |------|-------|-------------|
 | **开发商** | **OpenAI** | **Anthropic** |
-| **底层模型** | **GPT-5.6 Sol / Terra / Luna** | **Claude Opus 4.6** |
+| **底层模型** | **GPT-6.3 Astra（最新旗舰）/ GPT-5.6 Sol / Terra / Luna** | **Claude Opus 4.6** |
 | **定位** | **编程 Agent（趋近通用 Agent）** | **编程 Agent** |
 
 > **Codex 本质上不是"聊天工具的升级版"，而是"执行型 AI"的一个成熟形态。**
@@ -108,7 +108,7 @@ Codex 和 Claude Code 都是上层应用，真正驱动它们的是底层模型�
 
 | 产品 | 模型 | 特点 |
 |------|------|------|
-| **Codex** | **GPT-5.6 Sol / Terra / Luna** | **GPT-5.6 Sol / Terra / Luna 是最新旗舰模型**，兼顾推理、编程 Agent、知识工作和长链路任务；上一代 GPT-5.3-codex 则更偏编程特化 |
+| **Codex** | **GPT-6.3 Astra / GPT-5.6 Sol / Terra / Luna** | **GPT-6.3 Astra 是 2026-12 最新旗舰模型**（编程、视觉、音视频与持续模式全面升级）；GPT-5.6 Sol / Terra / Luna 为同期主线旗舰，兼顾推理、编程 Agent、知识工作和长链路任务 |
 | **Claude Code** | **Claude Opus 4.6** | **通用能力和前端审美通常更强** |
 
 > ⚠️ **不要再把 Codex 只理解成 GPT-5.3-codex。GPT-5.6 Sol / Terra / Luna 让它更接近“强推理 + 强执行”的工程 Agent。**
@@ -161,7 +161,53 @@ GPT-5.6 Sol / Terra / Luna 对 Codex 的意义，不只是“模型名换新”�
 - **OpenAI API Docs：Latest model guide**
   https://developers.openai.com/api/docs/guides/latest-model
 
-### 1.5 会员权限对比
+### 1.5 最新旗舰 GPT-6.3 Astra（2026-12 发布）：更强编程、原生音视频理解与持续模式
+
+> 🆕 **2026 年 12 月，OpenAI 发布全新旗舰 GPT-6.3 Astra**，定位为“迄今能力最强的模型”，在编程、视觉设计和专业工作上全面升级。这是继 GPT-5.6 Sol / Terra / Luna 之后的最新主线旗舰。
+
+官方一句话定位：
+
+> **GPT-6.3 Astra 更聪明、更快、更会协作，能从头到尾完成以往任何模型都无法完成的创作与构建任务。**
+
+**核心新功能（基于 OpenAI 官方信息）：**
+
+| 能力 | GPT-6.3 Astra 新进展 |
+|------|----------------------|
+| **编程与工程** | 更懂既有代码库和项目约定，能独立排障、端到端构建应用；代码迁移基准 Vals Code Migration 达 **89.6%** 创新高 |
+| **原生音视频理解** | 首次可直接“听懂”和“看懂”——把声音当 Token 处理，捕捉语气/背景音，理解声音与画面动作的对应关系 |
+| **持续模式（Persistent mode）** | 单个请求可独立工作数小时甚至超过一天，反复试错、自我检查；Codex 与 Responses API 中可用 |
+| **视觉与前端设计** | 前端设计更有创意、响应式更自然；855 条网站提示词评审中，近五分之四对比更偏好 Astra 构建的网站 |
+| **速度与额度** | API 标准/快速模式速度提升 **25%**，为迄今最快前沿模型；Plus/Pro/Business 额度提升至 GPT-6.2 Astra 的 **3 倍** |
+| **专业工作** | 金融建模、法律、数据分析、研究报告等学科表现更强，更善于长期跟进细节和跨来源关联信息 |
+
+**关键基准测试（GPT-6.3 Astra vs 竞品）：**
+
+| 基准 | GPT-6.3 Astra | Claude Opus 5.5 | Gemini 4 Neon |
+|------|---------------|-----------------|---------------|
+| **Terminal-Bench 4.1（智能体编程）** | **67.3%** | 65.8% | 61.2% |
+| **Vals Code Migration（代码迁移）** | **89.6%** | 80.5% | 75.8% |
+| **Terminal-Bench-Science（科研）** | **78.9%** | 63.3% | 70.5% |
+| **Julius DeepFinance（交易分析）** | **64.7%** | 54.8% | — |
+
+> ⚠️ 官方强调：在 Terminal-Bench 4.1 上，Astra 得分超过 Gemini 4 Neon 和 Claude Fable 5.2，而**每项任务成本仅为 Fable 的十分之一**。
+
+**可用性与定价（官方）：**
+
+- **逐步推出范围**：ChatGPT 和 Codex 中向所有 Plus、Pro、Business、Edu、Enterprise 用户开放
+- **API 模型名**：`gpt-6.3-astra`
+- **API 定价**（每百万 Token，与 GPT-6.2 Astra 持平）：输入 **$8**、缓存输入 **$0.40**、输出 **$40**
+- **使用方式**：桌面端在输入框下选择 GPT-6.3 Astra（有 Power 滑块则开 Advanced）；Codex 用模型选择器或 `/model`；API 用 Responses API
+
+> ⚠️ **模型权限会随地区、账号、套餐和灰度节奏变化。** 第三方中转套餐能否使用 GPT-6.3 Astra，请以你账号内实际模型列表和官方页面为准。
+
+**官方参考：**
+
+- **OpenAI：GPT-6.3 Astra 介绍**
+  https://openai.com/index/introducing-gpt-6-3-astra/
+- **OpenAI：GPT-6.3 Astra 文档**
+  https://learn.chatgpt.com/docs/whats-new/gpt-63-astra
+
+### 1.6 会员权限对比
 
 | 会员类型 | Codex 可用模型 |
 |----------|----------------|
@@ -996,7 +1042,7 @@ Codex 越能干，越要养成基本的代码管理习惯。尤其是小白，�
 | 对比项 | Codex | Claude Code |
 |--------|-------|-------------|
 | **开发商** | **OpenAI** | **Anthropic** |
-| **核心模型** | **GPT-5.6 Sol / Terra / Luna（最新旗舰）/ GPT-5.3-codex（历史主打）** | **Claude Opus 4.6** |
+| **核心模型** | **GPT-6.3 Astra（最新旗舰）/ GPT-5.6 Sol / Terra / Luna / GPT-5.3-codex（历史）** | **Claude Opus 4.6** |
 | **界面** | ✅ **图形化** | **命令行** |
 | **Skills 管理** | ✅ **图形化界面** | **命令行为主** |
 | **定时任务** | ✅ **支持** | **需要自己配置** |
