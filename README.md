@@ -123,7 +123,7 @@ Codex 和 Claude Code 都是上层应用，真正驱动它们的是底层模型�
 
 过去的 GPT-5.3-codex 更像“纯编程工人”；现在的 GPT-5.6 Sol / Terra / Luna 更像“工程负责人”：能规划、能执行、能检查，也更适合长上下文和多阶段任务。
 
-![图片](https://upload.maynor1024.live/file/1774358257887_image.png#imgIndex=8)
+![图片](assets/images/1774358257887_image.png#imgIndex=8)
 
 ### 1.4 GPT-5.6 Sol / Terra / Luna 补充说明（基于 OpenAI 官方信息）
 
@@ -234,7 +234,7 @@ Codex 客户端安装包，也可以理解成 **Codex Desktop App**。官方动�
 1. 进入 OpenAI 的 Codex 官网：**https://chatgpt.com/codex**
 2. 点击大大的 **"下载应用"** 按钮
 
-![图片](https://upload.maynor1024.live/file/1774358235775_image.png#imgIndex=9)
+![图片](assets/images/1774358235775_image.png#imgIndex=9)
 
 #### Mac 用户
 
@@ -246,7 +246,7 @@ Mac 用户最简单，直接打开：**App Store**，搜索：**Codex**，下载
 
 下载 Mac 安装包后，安装、登录即可。
 
-![图片](https://upload.maynor1024.live/file/1774358277038_image.png#imgIndex=10)
+![图片](assets/images/1774358277038_image.png#imgIndex=10)
 
 #### Windows 用户
 
@@ -369,7 +369,7 @@ Windows 用户可以通过微软商店下载安装。
 
 下载好、登录到 Codex 首页后，大概会看到类似这样的界面：
 
-![图片](https://upload.maynor1024.live/file/1774358264919_image.png#imgIndex=11)
+![图片](assets/images/1774358264919_image.png#imgIndex=11)
 
 这里最核心的概念之一，就是 **Threads（线程）**。
 
@@ -484,7 +484,7 @@ dev/
 └── tools/         # 通用脚本、可复用组件、小工具
 ```
 
-![图片](https://upload.maynor1024.live/file/1774358310568_image.png#imgIndex=12)
+![图片](assets/images/1774358310568_image.png#imgIndex=12)
 
 这个结构好在哪？天然就把不同用途拆开了：
 
@@ -499,13 +499,13 @@ dev/
 | **AI 热点** | **热点追踪项目** |
 | **飞书机器人** | **多个不同功能的飞书机器人** |
 
-![图片](https://upload.maynor1024.live/file/1774358254412_image.png#imgIndex=13)
+![图片](assets/images/1774358254412_image.png#imgIndex=13)
 
 比如这里提到的一个具体案例：
 
 > **把公众号数据定时爬下来，再存到多维表格里的飞书机器人。**
 
-![图片](https://upload.maynor1024.live/file/1774358297085_image.png#imgIndex=14)
+![图片](assets/images/1774358297085_image.png#imgIndex=14)
 
 这说明了一件事：
 
@@ -515,11 +515,11 @@ dev/
 
 本地建好文件夹之后，可以从入口把项目目录加进 Codex：
 
-![图片](https://upload.maynor1024.live/file/1774358266229_image.png#imgIndex=15)
+![图片](assets/images/1774358266229_image.png#imgIndex=15)
 
 比如你想开发一个 AI 热点网站，就可以把对应文件夹加进去，再在里面开一条 Thread：
 
-![图片](https://upload.maynor1024.live/file/1774358248581_image.png#imgIndex=16)
+![图片](assets/images/1774358248581_image.png#imgIndex=16)
 
 > ⚠️ **前期分类非常重要。真的不要什么任务都随手乱开，更不要把完全不同的事情全塞进同一个地方。** 你前面懒一次，后面会乱很多次。
 
@@ -533,7 +533,7 @@ dev/
 
 ### 5.1 功能一：定时任务
 
-![图片](https://upload.maynor1024.live/file/1774358230424_image.png#imgIndex=17)
+![图片](assets/images/1774358230424_image.png#imgIndex=17)
 
 > **Codex 可以在特定日期去干特定的事。**
 
@@ -546,7 +546,7 @@ dev/
 | **自动修复** | **如果有报错，会自己解决并总结原因** |
 | **通知推送** | **再通过飞书机器人发给作者** |
 
-![图片](https://upload.maynor1024.live/file/1774358321275_image.png#imgIndex=18)
+![图片](assets/images/1774358321275_image.png#imgIndex=18)
 
 这一套组合起来，体现的是：
 
@@ -554,7 +554,7 @@ dev/
 
 ### 5.2 功能二：Skills（技能）
 
-![图片](https://upload.maynor1024.live/file/1774358326352_image.png#imgIndex=19)
+![图片](assets/images/1774358326352_image.png#imgIndex=19)
 
 如果说定时任务让 Codex 更像一个"自动执行者"，那么 Skills 则让它更像一个"可扩展能力平台"。
 
@@ -577,11 +577,11 @@ Codex 自带 **Skill Creator**——以前你得先知道怎么装、怎么找�
 
 **步骤 1：点击右上角的 "New Skill"**
 
-![图片](https://upload.maynor1024.live/file/1774358326136_image.png#imgIndex=20)
+![图片](assets/images/1774358326136_image.png#imgIndex=20)
 
 **步骤 2：直接告诉它，你想做什么 Skill**
 
-![图片](https://upload.maynor1024.live/file/1774358309454_image.png#imgIndex=21)
+![图片](assets/images/1774358309454_image.png#imgIndex=21)
 
 对小白最大的价值不是"省一点操作"，而是：
 
@@ -623,7 +623,7 @@ Codex 自带 **Skill Creator**——以前你得先知道怎么装、怎么找�
 | **保持电脑开机** | ✅ **打开** | **允许后台运行** |
 | **Follow-up behavior** | **steer** | **开发过程中可随时发消息调整任务** |
 
-![图片](https://upload.maynor1024.live/file/1774358287646_image.png#imgIndex=22)
+![图片](assets/images/1774358287646_image.png#imgIndex=22)
 
 简单理解：
 
@@ -634,7 +634,7 @@ Codex 自带 **Skill Creator**——以前你得先知道怎么装、怎么找�
 
 > **Personalization，本质上就是图形界面的 `AGENT.md` / `AGENTS.md`。**
 
-![图片](https://upload.maynor1024.live/file/1774358223960_image.png#imgIndex=23)
+![图片](assets/images/1774358223960_image.png#imgIndex=23)
 
 这里不是"随便写点喜好"的地方，而是你告诉 Codex：
 
@@ -726,7 +726,7 @@ your-project/
 
 在对话首页，把权限改成 **Full access**：
 
-![图片](https://upload.maynor1024.live/file/1774358260172_image.png#imgIndex=24)
+![图片](assets/images/1774358260172_image.png#imgIndex=24)
 
 > 💡 **好处：让 Codex 对你的电脑有更高访问权限，不用每次都来回征求确认，任务推进效率会高很多。**
 
@@ -772,7 +772,7 @@ Full access 的效率很高，但不代表所有任务都应该无脑放行。�
 
 在对话框里输入 `/`，就能调起特殊功能：
 
-![图片](https://upload.maynor1024.live/file/1774358312531_image.png#imgIndex=25)
+![图片](assets/images/1774358312531_image.png#imgIndex=25)
 
 > **Codex 不是单纯聊天，它有明确的任务模式和系统操作入口。**
 
@@ -797,7 +797,7 @@ Plan Mode 干的事，就是先帮你把这些理顺。
 | **图标** | **会出现一个小图标** |
 | **适用场景** | **每个大型项目（从 0 到 1）的起始阶段** |
 
-![图片](https://upload.maynor1024.live/file/1774358329472_image.png#imgIndex=26)
+![图片](assets/images/1774358329472_image.png#imgIndex=26)
 
 推荐工作流：
 
@@ -807,15 +807,15 @@ Plan Mode 干的事，就是先帮你把这些理顺。
 
 实际案例：构建一个管理 AI 热点网站信源的 Skill。
 
-![图片](https://upload.maynor1024.live/file/1774358329359_image.png#imgIndex=27)
+![图片](assets/images/1774358329359_image.png#imgIndex=27)
 
 过一段时间后，你就能拿到这样一份计划：
 
-![图片](https://upload.maynor1024.live/file/1774358281596_image.png#imgIndex=28)
+![图片](assets/images/1774358281596_image.png#imgIndex=28)
 
 确认没问题后，选择 **"是"** 即可。然后 Plan 图标消失，正式进入开发：
 
-![图片](https://upload.maynor1024.live/file/1774358293804_image.png#imgIndex=29)
+![图片](assets/images/1774358293804_image.png#imgIndex=29)
 
 > **Plan Mode 对小白最大的价值，不是它多了个按钮，而是它帮你把"乱做"变成"先想清楚再做"。**
 
@@ -827,13 +827,13 @@ Plan Mode 干的事，就是先帮你把这些理顺。
 - **剩余额度**
 - **当前模型 / 会话状态等信息**
 
-![图片](https://upload.maynor1024.live/file/1774358301530_image.png#imgIndex=30)
+![图片](assets/images/1774358301530_image.png#imgIndex=30)
 
 越用越多，就越需要知道 **自己当前到底在什么状态、还剩多少资源**。
 
 ### 7.4 模型推理深度
 
-![图片](https://upload.maynor1024.live/file/1774358245009_image.png#imgIndex=31)
+![图片](assets/images/1774358245009_image.png#imgIndex=31)
 
 | 等级 | 说明 | 推荐场景 |
 |------|------|----------|
@@ -862,7 +862,7 @@ Plan Mode 干的事，就是先帮你把这些理顺。
 
 Codex 右下角有 **麦克风**，作者在 README 里提到自己经常就是直接开麦说：
 
-![图片](https://upload.maynor1024.live/file/1774358337645_image.png#imgIndex=32)
+![图片](assets/images/1774358337645_image.png#imgIndex=32)
 
 这背后真正体现的不是"语音很酷"，而是：
 
@@ -890,7 +890,7 @@ README 也很坦诚，没有故意把 Codex 神化：
 
 > ⚠️ **Codex 的前端能力有时候确实一般。**
 
-![图片](https://upload.maynor1024.live/file/1774358238088_image.png#imgIndex=33)
+![图片](assets/images/1774358238088_image.png#imgIndex=33)
 
 很多小白最容易陷入的误区：
 
@@ -909,7 +909,7 @@ README 也很坦诚，没有故意把 Codex 神化：
 
 在 Codex 里，**多个 Thread 是可以并行推进的**：
 
-![图片](https://upload.maynor1024.live/file/1774358284315_image.png#imgIndex=34)
+![图片](assets/images/1774358284315_image.png#imgIndex=34)
 
 意味着你可以从"一次只做一件事"，升级到"不同目标拆成不同 Thread，同时推进"。这其实就是 AI 协作能力真正开始变强的标志。
 
