@@ -39,6 +39,7 @@
 |------|------|
 | **GPT 使用** | [chatgpt-plus.top/list/#/home](https://chatgpt-plus.top/list/#/home) |
 | **Gemini 使用** | [gemini-ultra.top/list/#/home](https://gemini-ultra.top/list/#/home) |
+| **TryAllAPI（模型 API）** | [tryallapi.com](https://tryallapi.com)：一个 Key 调用 GPT-6.3 Astra / Claude Opus 5.6 / Gemini 等 278 个模型（OpenAI 兼容）· [实测汇总](https://xianyu110.github.io/tryallapi-hub/) |
 
 ## 🔗 MaynorAI 高星项目导航
 
