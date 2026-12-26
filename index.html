@@ -2,25 +2,29 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
+  <script>document.documentElement.classList.add("js");</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Codex 国内站 | GPT-6.3 Astra 最新旗舰与 GPTimage2 低门槛入口</title>
   <meta name="description" content="Codex 国内站正式上线，无需魔法、无需海外手机号，一半价格使用 GPT-6.3 Astra 最新旗舰和 GPTimage2，适合 Codex 小白、独立开发者、内容创作者和 AI 工具重度用户。">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <style>
     :root {
-      --bg: #120f1d;
-      --panel: #221c35;
-      --panel-2: #2c2445;
-      --text: #f7f3e9;
-      --muted: #c8bfdc;
-      --cyan: #62f3ff;
-      --pink: #ff6bd6;
-      --yellow: #ffd84d;
-      --green: #7dff8a;
-      --red: #ff7c7c;
-      --border: #0a0812;
-      --shadow: 0 0 0 4px var(--border);
-      --grid: rgba(255, 255, 255, 0.06);
+      --paper: #f6f2e9;
+      --paper-2: #fdfbf6;
+      --paper-3: #efeade;
+      --ink: #1c1a16;
+      --ink-2: #4e4a41;
+      --ink-3: #7d776b;
+      --line: #ddd6c7;
+      --line-strong: #c3bbaa;
+      --accent: #b23f1e;
+      --accent-dark: #933214;
+      --green: #2f6b4f;
+      --link: #234a63;
+      --radius: 8px;
+      --mono: ui-monospace, "SFMono-Regular", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+      --serif: Georgia, "Times New Roman", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
     }
 
     * { box-sizing: border-box; }
@@ -29,387 +33,599 @@
 
     body {
       margin: 0;
-      font-family: "Courier New", "Monaco", monospace;
-      color: var(--text);
-      background:
-        linear-gradient(var(--grid) 1px, transparent 1px),
-        linear-gradient(90deg, var(--grid) 1px, transparent 1px),
-        linear-gradient(180deg, #0d0a15 0%, #120f1d 100%);
-      background-size: 24px 24px, 24px 24px, auto;
-      line-height: 1.65;
+      font-family: var(--sans);
+      font-size: 15.5px;
+      line-height: 1.75;
+      color: var(--ink);
+      background: var(--paper);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
     }
+
+    ::selection { background: #f0d3c4; color: var(--ink); }
+
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: var(--paper); }
+    ::-webkit-scrollbar-thumb { background: #cfc7b4; border-radius: 99px; border: 2px solid var(--paper); }
+    ::-webkit-scrollbar-thumb:hover { background: #b3aa94; }
 
     a { color: inherit; text-decoration: none; }
-
+    a:focus-visible, .btn:focus-visible, .button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     img { max-width: 100%; display: block; }
+    h1, h2, h3, h4, p { margin-top: 0; }
 
-    .container {
-      width: min(1120px, calc(100% - 32px));
-      margin: 0 auto;
+    code {
+      font-family: var(--mono);
+      font-size: 0.86em;
+      padding: 1px 5px;
+      border-radius: 3px;
+      background: var(--paper-3);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      word-break: break-word;
     }
 
-    .pixel-box {
-      background: var(--panel);
-      border: 4px solid var(--border);
-      box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.35);
+    .container { width: min(1140px, calc(100% - 48px)); margin: 0 auto; }
+    main { position: relative; z-index: 1; }
+
+    /* ── 顶部阅读进度 ── */
+    .progress {
+      position: fixed;
+      top: 0; left: 0;
+      height: 2px; width: 100%;
+      z-index: 60;
+      transform: scaleX(0);
+      transform-origin: 0 50%;
+      background: var(--accent);
+      pointer-events: none;
     }
 
+    /* ── 顶栏 ── */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(18, 15, 29, 0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 4px solid var(--border);
+      z-index: 50;
+      background: rgba(246, 242, 233, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
     }
 
     .topbar-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding: 14px 0;
+      gap: 18px;
+      padding: 12px 0;
     }
 
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      font-weight: 700;
-      letter-spacing: 1px;
-    }
+    .brand { display: inline-flex; align-items: center; gap: 11px; min-width: 0; }
 
-    .brand-badge,
-    .mini-badge {
+    .brand-badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 42px;
-      height: 42px;
-      padding: 0 10px;
-      background: var(--yellow);
-      color: #241300;
-      border: 4px solid var(--border);
-      box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.3);
-      text-transform: uppercase;
-    }
-
-    .brand-badge {
-      gap: 8px;
-      min-width: 118px;
-      background: #f7f3e9;
-      color: #0f0f10;
-      font-weight: 900;
-      letter-spacing: 0.5px;
-    }
-
-    .codex-mark {
-      width: 26px;
-      height: 26px;
+      width: 34px; height: 34px;
       flex: 0 0 auto;
-      color: #0f0f10;
+      border-radius: 5px;
+      background: var(--ink);
+      color: var(--paper);
     }
+
+    .codex-mark { width: 22px; height: 22px; flex: 0 0 auto; }
+
+    .brand-text { display: flex; flex-direction: column; line-height: 1.3; min-width: 0; }
+    .brand-title { font-weight: 700; font-size: 15px; letter-spacing: 0.01em; white-space: nowrap; }
+    .brand-sub { font-size: 11px; color: var(--ink-3); letter-spacing: 0.02em; white-space: nowrap; }
 
     .nav {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: 10px;
+      align-items: center;
+      gap: 2px;
+      min-width: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav::-webkit-scrollbar { display: none; }
+
+    .nav a {
+      padding: 6px 10px;
+      border-radius: 4px;
+      font-size: 13.5px;
+      color: var(--ink-2);
+      white-space: nowrap;
+      transition: color 0.16s ease, background 0.16s ease;
+    }
+    .nav a:hover { color: var(--ink); background: rgba(28, 26, 22, 0.055); }
+    .nav a.nav-pill {
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      margin-left: 6px;
+      padding: 5px 12px;
+      font-weight: 600;
+    }
+    .nav a.nav-pill:hover { background: var(--ink); color: var(--paper); }
+    .nav .nav-icon { display: inline-flex; align-items: center; padding: 6px 8px; }
+
+    /* ── 通用 ── */
+    .muted { color: var(--ink-2); }
+    .accent-cyan { color: var(--accent); }
+    .accent-pink { color: var(--accent); }
+    .accent-yellow { color: var(--ink); }
+    .accent-green { color: var(--green); }
+
+    /* ── 按钮：实心墨 / 朱红点睛，不做渐变和发光 ── */
+    .button, .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 5px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--ink);
+      background: transparent;
+      border: 1px solid var(--ink);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+    .button:hover, .btn:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+    .button-primary, .btn-primary {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+    .button-primary:hover, .btn-primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fffdf8;
     }
 
-    .nav a,
-    .button,
+    .button-secondary, .btn-soft { color: var(--ink); }
+
+    .btn-accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fdfbf6;
+    }
+    .btn-accent:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; }
+
+    .btn-lg { padding: 13px 22px; font-size: 15px; border-radius: 6px; }
+    .btn-sm { padding: 7px 12px; font-size: 13px; border-radius: 4px; }
+
     .chip {
-      padding: 8px 12px;
-      border: 4px solid var(--border);
-      background: var(--panel-2);
-      box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.25);
-      transition: transform 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: none;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--accent);
     }
-
-    .nav a:hover,
-    .button:hover,
-    .chip:hover { transform: translate(-2px, -2px); }
-
-    .button-primary { background: var(--cyan); color: #03131a; }
-    .button-secondary { background: var(--pink); color: #23061d; }
-    .chip { display: inline-block; padding: 4px 10px; }
-    .chip-green { background: var(--green); color: #0e240f; }
-    .chip-yellow { background: var(--yellow); color: #2a1b00; }
-    .chip-pink { background: var(--pink); color: #29081e; }
-
-    .hero {
-      padding: 56px 0 36px;
+    .chip::before {
+      content: "";
+      width: 6px; height: 6px;
+      background: var(--accent);
     }
+    .chip-yellow { color: var(--ink-2); }
+    .chip-yellow::before { background: var(--accent); }
+    .chip-pink { color: var(--ink-2); }
+    .chip-pink::before { background: var(--accent); }
+    .chip-green { color: var(--ink-2); }
+    .chip-green::before { background: var(--green); }
+
+    /* ── Hero ── */
+    .hero { padding: 56px 0 8px; }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.25fr 0.9fr;
-      gap: 24px;
-      align-items: stretch;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 40px;
+      align-items: start;
     }
 
-    .hero-main,
-    .hero-side { padding: 28px; }
-
-    h1, h2, h3, h4, p { margin-top: 0; }
+    .hero-main { padding: 6px 0 0; }
 
     h1 {
-      font-size: clamp(32px, 5vw, 64px);
-      line-height: 1.1;
-      margin-bottom: 16px;
+      font-family: var(--serif);
+      font-size: clamp(28px, 3vw, 42px);
+      line-height: 1.34;
+      letter-spacing: 0;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 16px 0 16px;
     }
+    h1 .grad {
+      color: var(--accent);
+      background: linear-gradient(transparent 66%, rgba(178, 63, 30, 0.13) 66%);
+    }
+    h1 .nw { white-space: nowrap; }
+    h1 .h1-chunk { display: inline-block; white-space: nowrap; }
+    @media (max-width: 390px) { h1 .h1-chunk { display: inline; white-space: normal; } }
 
     h2 {
-      font-size: clamp(24px, 3.6vw, 40px);
-      margin-bottom: 14px;
+      font-family: var(--serif);
+      font-size: clamp(23px, 2.7vw, 33px);
+      line-height: 1.32;
+      letter-spacing: 0;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 10px;
+      text-wrap: balance;
     }
 
     h3 {
-      font-size: 22px;
-      margin-bottom: 14px;
+      font-size: 16.5px;
+      line-height: 1.4;
+      font-weight: 650;
+      letter-spacing: 0;
+      color: var(--ink);
+      margin-bottom: 8px;
     }
 
-    .lead {
-      font-size: 18px;
-      color: var(--muted);
-      max-width: 720px;
+    .entry-line {
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.95;
+      color: var(--ink-2);
+      margin: 0 0 20px;
+      padding: 10px 14px;
+      border: 0;
+      border-left: 2px solid var(--accent);
+      border-radius: 0 4px 4px 0;
+      background: var(--paper-3);
     }
 
-    .accent-cyan { color: var(--cyan); }
-    .accent-pink { color: var(--pink); }
-    .accent-yellow { color: var(--yellow); }
-    .accent-green { color: var(--green); }
+    .lead { font-size: 16.5px; line-height: 1.85; color: var(--ink-2); max-width: 64ch; margin-bottom: 0; }
 
-    .hero-actions {
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 26px; }
+
+    .quick-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 24px;
+      align-items: center;
+      gap: 4px 14px;
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--ink-3);
+    }
+    .quick-links a {
+      padding: 2px 0;
+      color: var(--ink-2);
+      text-decoration: underline;
+      text-decoration-color: var(--line-strong);
+      text-underline-offset: 4px;
+      transition: color 0.16s ease, text-decoration-color 0.16s ease;
+    }
+    .quick-links a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+    /* 重点卡 */
+    .focus-card {
+      margin-top: 28px;
+      padding: 22px 24px;
+      border-radius: var(--radius);
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+    }
+    .focus-card h3 { margin: 10px 0 16px; }
+    .focus-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .focus-item { padding-left: 14px; border-left: 1px solid var(--line); }
+    .focus-item p { margin-bottom: 4px; font-size: 13.5px; line-height: 1.72; }
+    .focus-item strong { font-size: 14.5px; }
+    .focus-item p:last-child { margin-bottom: 0; }
+
+    /* 统计 */
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 30px; }
+    .stat { padding: 14px 0 0; border-top: 1px solid var(--ink); border-radius: 0; background: none; }
+    .stat strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 30px;
+      line-height: 1.2;
+      letter-spacing: 0;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+    .stat span { display: block; font-size: 13px; line-height: 1.65; color: var(--ink-3); }
+
+    /* 快速入口侧栏 */
+    .hero-side {
+      padding: 22px 22px 10px;
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      position: sticky;
+      top: 82px;
+    }
+    .hero-side > h3 {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 0 0 6px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      font-size: 16px;
+    }
+    .hero-side > h3::after {
+      content: "8 个入口";
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink-3);
+      letter-spacing: 0.04em;
     }
 
-    .stats,
-    .grid-2,
-    .grid-3,
-    .grid-4,
-    .compare-grid,
-    .footer-grid {
-      display: grid;
-      gap: 18px;
+    .timeline { display: grid; gap: 0; }
+    .timeline-item {
+      position: relative;
+      padding: 11px 0 11px 34px;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      border-radius: 0;
+      background: none;
+      transition: none;
     }
+    .timeline-item:last-child { border-bottom: 0; }
+    .timeline-item:hover { background: none; transform: none; }
+    .timeline-item::before,
+    .timeline-item:nth-child(3n+2)::before,
+    .timeline-item:nth-child(3n)::before {
+      content: "0" attr(data-step);
+      position: absolute;
+      left: 0; top: 12px;
+      width: auto; height: auto;
+      display: block;
+      background: none;
+      box-shadow: none;
+      border-radius: 0;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--ink-3);
+    }
+    .timeline-item strong { display: block; font-size: 13.5px; font-weight: 600; margin-bottom: 2px; }
+    .timeline-item .muted { font-size: 12.5px; line-height: 1.6; }
 
-    .stats { grid-template-columns: repeat(3, 1fr); margin-top: 22px; }
+    .blue-link {
+      color: var(--link);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(35, 74, 99, 0.28);
+      transition: color 0.15s ease, border-color 0.15s ease;
+      word-break: break-all;
+    }
+    .blue-link:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+    .link-list { display: grid; gap: 6px; margin-top: 6px; font-size: 12.5px; justify-items: start; }
+
+    /* ── 章节 ── */
+    .section { padding: 66px 0 0; }
+    .section:last-of-type { padding-bottom: 24px; }
+
+    .section-title { margin-bottom: 24px; max-width: 760px; }
+
+    .tiny-tag {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0;
+      margin-bottom: 12px;
+      border: 0;
+      border-radius: 0;
+      background: none;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+    }
+    .tiny-tag::before { content: ""; width: 22px; height: 1px; background: var(--accent); }
+    .section-title p { margin-bottom: 0; font-size: 15px; color: var(--ink-2); line-height: 1.8; }
+
+    .grid-2, .grid-3, .grid-4, .compare-grid, .footer-grid { display: grid; gap: 18px; }
     .grid-2 { grid-template-columns: repeat(2, 1fr); }
     .grid-3 { grid-template-columns: repeat(3, 1fr); }
     .grid-4 { grid-template-columns: repeat(4, 1fr); }
     .compare-grid { grid-template-columns: 1fr 1fr; }
-    .footer-grid { grid-template-columns: 1.2fr 0.9fr 0.9fr; }
+    .footer-grid { grid-template-columns: 1.25fr 1fr 0.85fr; }
 
-    .stat,
-    .card,
-    .step,
-    .command,
-    .footer-card,
-    .timeline-item,
-    .compare-card,
-    .tip,
-    .table-wrap,
-    .quote {
-      padding: 20px;
+    .card, .step, .command, .tip, .compare-card {
+      padding: 24px;
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
-
-    .stat strong,
-    .big-number {
-      display: block;
-      font-size: 28px;
-      margin-bottom: 8px;
+    .lift:hover {
+      border-color: var(--line-strong);
+      background: #fffefb;
+      transform: none;
     }
+    .card p:last-child, .tip p:last-child, .step p:last-child, .command p:last-child { margin-bottom: 0; }
+    .card p, .tip p, .step p, .command p, .compare-card p { font-size: 14.5px; line-height: 1.78; }
 
-    .section {
-      padding: 32px 0;
-    }
-
-    .section-title {
-      margin-bottom: 20px;
-    }
-
-    .muted { color: var(--muted); }
-
-    ul.pixel-list {
-      padding-left: 20px;
-      margin: 0;
-    }
-
-    ul.pixel-list li { margin-bottom: 8px; }
-
-    .step-index,
-    .tiny-tag {
+    .step { border-top: 2px solid var(--ink); }
+    .step-index {
       display: inline-block;
-      padding: 4px 10px;
-      margin-bottom: 12px;
-      border: 4px solid var(--border);
-      background: var(--yellow);
-      color: #241300;
-      box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.25);
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: none;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      margin-bottom: 10px;
     }
 
-    .tiny-tag { background: var(--cyan); color: #06181a; }
+    ul.pixel-list { padding-left: 0; margin: 0; list-style: none; }
+    ul.pixel-list li { position: relative; padding-left: 16px; margin-bottom: 8px; font-size: 14.5px; line-height: 1.72; color: var(--ink-2); }
+    ul.pixel-list li::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0.84em;
+      width: 8px; height: 1px;
+      border-radius: 0;
+      background: var(--ink-3);
+      box-shadow: none;
+    }
+    ul.pixel-list li:last-child { margin-bottom: 0; }
 
+    .compare-card { position: relative; padding-top: 24px; }
+
+    /* 表格 */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: var(--paper-2);
+      padding: 0;
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 680px; font-size: 14.5px; }
+    th, td { padding: 14px 18px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+    th {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--ink-3);
+      background: var(--paper-3);
+      border-bottom: 1px solid var(--line-strong);
+      white-space: nowrap;
+    }
+    td { color: var(--ink-2); line-height: 1.72; }
+    td:first-child { color: var(--ink); font-weight: 600; }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr { transition: background 0.15s ease; }
+    tbody tr:hover { background: rgba(28, 26, 22, 0.03); }
+
+    /* 代码块 */
     .code {
-      padding: 14px;
-      border: 4px solid var(--border);
-      background: #130f21;
-      color: var(--green);
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.95;
+      padding: 16px 20px;
+      border-radius: 6px;
+      background: var(--paper-3);
+      border: 1px solid var(--line);
+      border-left: 2px solid var(--ink);
+      color: #3d372c;
       white-space: pre-wrap;
       word-break: break-word;
-      box-shadow: inset 0 0 0 2px rgba(255,255,255,0.05);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 720px;
-    }
-
-    th, td {
-      padding: 14px;
-      border: 4px solid var(--border);
-      text-align: left;
-      background: var(--panel);
-      vertical-align: top;
-    }
-
-    th {
-      background: var(--panel-2);
-      color: var(--yellow);
-    }
-
-    .table-wrap {
       overflow-x: auto;
     }
 
-    .timeline {
-      display: grid;
-      gap: 16px;
-    }
-
-    .timeline-item {
-      position: relative;
-      padding-left: 72px;
-    }
-
-    .timeline-item::before {
-      content: attr(data-step);
-      position: absolute;
-      left: 20px;
-      top: 20px;
-      width: 34px;
-      height: 34px;
-      display: grid;
-      place-items: center;
-      background: var(--pink);
-      color: #240818;
-      border: 4px solid var(--border);
-      box-shadow: 4px 4px 0 rgba(0,0,0,0.25);
+    /* FAQ */
+    .command h3 { display: flex; align-items: baseline; gap: 8px; font-size: 16px; }
+    .command h3::before {
+      content: "?";
+      flex: 0 0 auto;
+      width: auto; height: auto;
+      display: inline;
+      background: none;
+      border: 0;
+      border-radius: 0;
+      font-family: var(--mono);
+      font-size: 13px;
       font-weight: 700;
+      color: var(--accent);
     }
 
-    .image-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-      margin-top: 18px;
+    /* 总结 */
+    .quote {
+      padding: 32px 36px;
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
     }
+    .quote .lead { max-width: none; }
+    .quote .hero-actions { margin-top: 22px; }
 
-    .image-grid.image-grid-3 {
-      grid-template-columns: repeat(3, 1fr);
-    }
-
-    .image-card {
-      padding: 12px;
-      background: #1a1528;
-    }
-
-    .image-card img {
-      width: 100%;
-      border: 4px solid var(--border);
-      box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.25);
-      background: #000;
-    }
-
-    .image-card p {
-      margin: 10px 0 0;
-      font-size: 14px;
-      color: var(--muted);
-    }
-
-    .link-list {
-      display: grid;
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .blue-link {
-      color: #7cc7ff;
-      text-decoration: underline;
-      word-break: break-all;
-    }
-
-    .blue-link:hover {
-      color: #a8dbff;
-    }
-
+    /* 页脚 */
     .footer {
-      padding: 32px 0 48px;
+      padding: 44px 0 40px;
+      margin-top: 48px;
+      border-top: 1px solid var(--ink);
+      position: relative;
+      z-index: 1;
+    }
+    .footer-card { padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; }
+    .footer-card h3 { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+    .footer-card p { font-size: 13.5px; margin-bottom: 0; }
+    .footer small { font-size: 12.5px; line-height: 1.8; color: var(--ink-3); }
+    .footer .link-list { font-size: 13.5px; gap: 6px; }
+
+    /* 入场：极轻的淡入，仅 JS 可用时启用 */
+    html.js [data-reveal] { opacity: 0; transition: opacity 0.45s ease; }
+    html.js [data-reveal].is-in { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      html.js [data-reveal] { opacity: 1; transition: none; }
     }
 
-    .footer small { color: var(--muted); }
+    /* 响应式 */
+    @media (max-width: 1020px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+      .hero-side { position: static; }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
 
-    @media (max-width: 960px) {
-      .hero-grid,
-      .grid-2,
-      .grid-3,
-      .grid-4,
-      .stats,
-      .compare-grid,
-      .image-grid,
-      .image-grid.image-grid-3,
-      .footer-grid {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 820px) {
+      .grid-2, .grid-3, .compare-grid { grid-template-columns: 1fr; }
+      .focus-grid { grid-template-columns: 1fr; }
+      .topbar-inner { flex-direction: column; align-items: stretch; gap: 8px; padding: 10px 0 8px; }
+      .brand { justify-content: flex-start; }
+      .nav { justify-content: flex-start; padding-bottom: 2px; }
+      .hero { padding-top: 36px; }
+      .section { padding-top: 48px; }
+      .quote { padding: 26px 22px; }
+      .card, .step, .command, .tip, .compare-card { padding: 20px; }
+      .footer { padding-top: 36px; }
+    }
 
-      .card,
-      .step,
-      .command,
-      .tip,
-      .compare-card,
-      .stat,
-      .quote,
-      .table-wrap {
-        min-width: 0;
-      }
-
-      table {
-        min-width: 0;
-      }
-
-      .topbar-inner {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .nav { justify-content: flex-start; }
+    @media (max-width: 560px) {
+      .container { width: calc(100% - 32px); }
+      .grid-4, .footer-grid, .stats { grid-template-columns: 1fr; }
+      .stats { gap: 18px; }
+      .nav { flex-wrap: wrap; overflow-x: visible; gap: 2px; }
+      .nav a { padding: 5px 8px; }
+      .nav a.nav-pill { margin-left: 0; }
+      h1 { font-size: 28px; line-height: 1.4; }
+      h1 .h1-chunk { display: inline; white-space: normal; }
+      .hero-actions .btn, .hero-actions .button { flex: 1 1 auto; }
+      .stat { display: flex; align-items: baseline; gap: 14px; padding-top: 12px; }
+      .stat strong { font-size: 22px; margin-bottom: 0; min-width: 84px; }
+      .stat span { font-size: 12.5px; }
+      td, th { padding: 12px 14px; }
     }
   </style>
 </head>
 <body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
   <header class="topbar">
     <div class="container topbar-inner">
-      <div class="brand">
+      <a class="brand" href="#overview" aria-label="Codex 国内站">
         <span class="brand-badge">
           <svg class="codex-mark" viewBox="0 0 64 64" aria-hidden="true">
             <rect width="64" height="64" rx="14" fill="currentColor"/>
-            <g fill="none" stroke="#f7f3e9" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round">
+            <g fill="none" stroke="#f2f4f9" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M32 11.5 44.5 18.7v14.4L32 40.3 19.5 33.1V18.7L32 11.5Z"/>
               <path d="M19.5 30.9 32 23.7l12.5 7.2"/>
               <path d="M32 23.7v16.6"/>
@@ -417,22 +633,24 @@
               <path d="M40.5 45.5h1"/>
             </g>
           </svg>
-          <span>CODEX</span>
         </span>
-        <span>Codex 国内站正式上线</span>
-      </div>
-      <nav class="nav">
+        <span class="brand-text">
+          <span class="brand-title">Codex 国内站</span>
+          <span class="brand-sub">GPT-6.3 Astra · 低门槛入口</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="页面导航">
         <a href="en/">EN</a>
         <a href="light/">白天</a>
-        <a href="#overview">首页</a>
         <a href="#pain">痛点</a>
         <a href="#solution">解决方案</a>
         <a href="#usecases">适合人群</a>
         <a href="#process">使用流程</a>
         <a href="#playbook">方法模板</a>
         <a href="#faq">常见问题</a>
-        <a href="https://github.com/xianyu110/gpt-codex" target="_blank" rel="noopener noreferrer" title="GitHub repository">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="vertical-align: middle;">
+        <a class="nav-pill" href="https://momoai.asia/login" target="_blank" rel="noopener noreferrer">进入国内站</a>
+        <a class="nav-icon" href="https://github.com/xianyu110/gpt-codex" target="_blank" rel="noopener noreferrer" title="GitHub repository" aria-label="GitHub repository">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
             <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
           </svg>
         </a>
@@ -444,37 +662,42 @@
     <section class="hero" id="overview">
       <div class="container hero-grid">
         <div class="hero-main pixel-box">
-          <span class="chip chip-yellow">国内站上线</span>
-          <h1>无需魔法、无需手机号，一半价格用上 GPT-6.3 Astra 最新旗舰和 GPTimage2</h1>
-          <p class="muted">Codex 国内站入口：momoai.asia ｜ 备用入口：codex.trygpt.asia / codex.trygpt.asia / codex.trygpt.asia / codex.trygpt.asia ｜ 套餐入口：momoai.czvip.cn</p>
+          <span class="chip">国内站上线</span>
+          <h1><span class="h1-chunk">无需魔法、无需手机号，</span> <span class="h1-chunk">一半价格用上 <span class="grad">GPT-6.3 Astra</span></span> <span class="h1-chunk">最新旗舰和 GPTimage2</span></h1>
+          <p class="entry-line">Codex 国内站入口：momoai.asia ｜ 备用入口：codex.trygpt.asia / codex.trygpt.asia / codex.trygpt.asia / codex.trygpt.asia ｜ 套餐入口：momoai.czvip.cn</p>
           <p class="lead">如果你一直想用 Codex，却被网络环境、账号注册、手机号验证、付款方式和模型权限卡住，现在可以从国内站直接开始。它面向国内用户，把 Codex 编程 Agent 和 GPTimage2 图像生成能力放在同一个更低门槛的使用链路里。</p>
+
           <div class="hero-actions">
-            <a class="button button-secondary" href="https://chatgpt-plus.top/list/#/home" target="_blank" rel="noopener noreferrer">GPT 使用</a>
-            <a class="button button-secondary" href="https://gemini-ultra.top/list/#/home" target="_blank" rel="noopener noreferrer">Gemini 使用</a>
-            <a class="button button-primary" href="https://momoai.asia/login" target="_blank" rel="noopener noreferrer">进入国内站</a>
-            <a class="button button-secondary" href="https://codex.trygpt.asia/login" target="_blank" rel="noopener noreferrer">备用 1</a>
-            <a class="button button-secondary" href="https://codex.trygpt.asia" target="_blank" rel="noopener noreferrer">备用 2</a>
-            <a class="button button-secondary" href="https://codex.trygpt.asia" target="_blank" rel="noopener noreferrer">备用 3</a>
-            <a class="button button-secondary" href="https://codex.trygpt.asia" target="_blank" rel="noopener noreferrer">备用 4</a>
-            <a class="button button-secondary" href="https://wzyp.cn/item/aus7lo" target="_blank" rel="noopener noreferrer">购买 Codex&GPTimage2一个月套餐</a>
-            <a class="button button-secondary" href="https://momoai.czvip.cn/products/codex" target="_blank" rel="noopener noreferrer">备用店铺</a>
-            <a class="button" href="https://news.maynorai.asia/blog/codex-china-gpt-5-6-launch" target="_blank" rel="noopener noreferrer">完整教程</a>
-            <a class="button" href="#download">下载 App</a>
+            <a class="btn btn-primary btn-lg" href="https://momoai.asia/login" target="_blank" rel="noopener noreferrer">进入国内站 <span aria-hidden="true">→</span></a>
+            <a class="btn btn-accent" href="https://wzyp.cn/item/aus7lo" target="_blank" rel="noopener noreferrer">购买 Codex&amp;GPTimage2 一个月套餐</a>
+            <a class="btn" href="#download">下载 App</a>
           </div>
 
-          <div class="card pixel-box" style="margin-top: 22px; background: #2f1f12;">
+          <div class="quick-links" aria-label="更多入口">
+            <span>更多：</span>
+            <a href="https://chatgpt-plus.top/list/#/home" target="_blank" rel="noopener noreferrer">GPT 使用</a>
+            <a href="https://gemini-ultra.top/list/#/home" target="_blank" rel="noopener noreferrer">Gemini 使用</a>
+            <a href="https://news.maynorai.asia/blog/codex-china-gpt-5-6-launch" target="_blank" rel="noopener noreferrer">完整教程</a>
+            <a href="https://momoai.czvip.cn/products/codex" target="_blank" rel="noopener noreferrer">备用店铺</a>
+            <a href="https://codex.trygpt.asia/login" target="_blank" rel="noopener noreferrer">备用 1</a>
+            <a href="https://codex.trygpt.asia" target="_blank" rel="noopener noreferrer">备用 2</a>
+            <a href="https://codex.trygpt.asia" target="_blank" rel="noopener noreferrer">备用 3</a>
+            <a href="https://codex.trygpt.asia" target="_blank" rel="noopener noreferrer">备用 4</a>
+          </div>
+
+          <div class="focus-card">
             <span class="chip chip-yellow">重点</span>
-            <h3 style="margin-top: 14px;">这次主要解决什么</h3>
-            <div class="grid-3">
-              <div>
+            <h3>这次主要解决什么</h3>
+            <div class="focus-grid">
+              <div class="focus-item">
                 <p><strong class="accent-yellow">无需魔法</strong></p>
                 <p class="muted">不用先折腾网络访问环境，按教程配置即可开始。</p>
               </div>
-              <div>
+              <div class="focus-item">
                 <p><strong class="accent-cyan">无需海外手机号</strong></p>
                 <p class="muted">减少验证码、虚拟号、地区风控等注册门槛。</p>
               </div>
-              <div>
+              <div class="focus-item">
                 <p><strong class="accent-green">GPT-6.3 Astra 最新旗舰 + GPTimage2</strong></p>
                 <p class="muted">编程 Agent 和图像生成能力一起覆盖真实工作流。</p>
               </div>
@@ -482,15 +705,15 @@
           </div>
 
           <div class="stats">
-            <div class="stat pixel-box">
+            <div class="stat">
               <strong class="accent-green">0 魔法</strong>
               <span class="muted">不自备网络环境也能按教程配置使用</span>
             </div>
-            <div class="stat pixel-box">
+            <div class="stat">
               <strong class="accent-yellow">0 海外号</strong>
               <span class="muted">不用反复处理海外手机号和验证码</span>
             </div>
-            <div class="stat pixel-box">
+            <div class="stat">
               <strong class="accent-cyan">2 种能力</strong>
               <span class="muted">Codex 编程 Agent + GPTimage2 图像生成</span>
             </div>
@@ -500,19 +723,19 @@
         <aside class="hero-side pixel-box">
           <h3>快速入口</h3>
           <div class="timeline">
-            <div class="timeline-item pixel-box" data-step="1">
+            <div class="timeline-item" data-step="1">
               <strong>GPT 使用</strong>
               <div class="muted"><a class="blue-link" href="https://chatgpt-plus.top/list/#/home" target="_blank" rel="noopener noreferrer">chatgpt-plus.top/list/#/home</a></div>
             </div>
-            <div class="timeline-item pixel-box" data-step="2">
+            <div class="timeline-item" data-step="2">
               <strong>Gemini 使用</strong>
               <div class="muted"><a class="blue-link" href="https://gemini-ultra.top/list/#/home" target="_blank" rel="noopener noreferrer">gemini-ultra.top/list/#/home</a></div>
             </div>
-            <div class="timeline-item pixel-box" data-step="3">
+            <div class="timeline-item" data-step="3">
               <strong>国内官网</strong>
               <div class="muted"><a class="blue-link" href="https://momoai.asia/login" target="_blank" rel="noopener noreferrer">https://momoai.asia/login</a></div>
             </div>
-            <div class="timeline-item pixel-box" data-step="4">
+            <div class="timeline-item" data-step="4">
               <strong>备用入口</strong>
               <div class="link-list">
                 <a class="blue-link" href="https://codex.trygpt.asia/login" target="_blank" rel="noopener noreferrer">codex.trygpt.asia</a>
@@ -521,19 +744,19 @@
                 <a class="blue-link" href="https://codex.trygpt.asia" target="_blank" rel="noopener noreferrer">codex.trygpt.asia</a>
               </div>
             </div>
-            <div class="timeline-item pixel-box" data-step="5">
+            <div class="timeline-item" data-step="5">
               <strong>购买入口</strong>
-              <div class="muted"><a class="blue-link" href="https://wzyp.cn/item/aus7lo" target="_blank" rel="noopener noreferrer">Codex&GPTimage2一个月套餐</a></div>
+              <div class="muted"><a class="blue-link" href="https://wzyp.cn/item/aus7lo" target="_blank" rel="noopener noreferrer">Codex&amp;GPTimage2一个月套餐</a></div>
             </div>
-            <div class="timeline-item pixel-box" data-step="6">
+            <div class="timeline-item" data-step="6">
               <strong>备用店铺</strong>
               <div class="muted"><a class="blue-link" href="https://momoai.czvip.cn/products/codex" target="_blank" rel="noopener noreferrer">momoai.czvip.cn/products/codex</a></div>
             </div>
-            <div class="timeline-item pixel-box" data-step="7">
+            <div class="timeline-item" data-step="7">
               <strong>完整教程</strong>
               <div class="muted"><a class="blue-link" href="https://news.maynorai.asia/blog/codex-china-gpt-5-6-launch" target="_blank" rel="noopener noreferrer">查看教程文章</a></div>
             </div>
-            <div class="timeline-item pixel-box" data-step="8">
+            <div class="timeline-item" data-step="8">
               <strong>桌面 App</strong>
               <div class="muted">下载 Codex Desktop App，新建项目文件夹和 Thread 后开始任务。</div>
             </div>
@@ -544,44 +767,23 @@
 
     <section class="section" id="pain">
       <div class="container">
-        <div class="section-title">
+        <div class="section-title" data-reveal>
           <span class="tiny-tag">01 痛点</span>
           <h2>很多人不是不会用 Codex，而是卡在入口</h2>
           <p class="muted">账号、网络、付款、配置这些前置问题，往往比真正写 prompt 更折腾。</p>
         </div>
-        <div class="table-wrap pixel-box">
+        <div class="table-wrap" data-reveal>
           <table>
             <thead>
-              <tr>
-                <th>痛点</th>
-                <th>具体表现</th>
-              </tr>
+              <tr><th>痛点</th><th>具体表现</th></tr>
             </thead>
             <tbody>
-              <tr>
-                <td>网络访问麻烦</td>
-                <td>官方服务访问不稳定，需要自己处理网络环境。</td>
-              </tr>
-              <tr>
-                <td>注册门槛高</td>
-                <td>可能遇到地区、账号、手机号等限制。</td>
-              </tr>
-              <tr>
-                <td>手机号验证麻烦</td>
-                <td>海外手机号、验证码、虚拟号和风控问题经常卡住。</td>
-              </tr>
-              <tr>
-                <td>支付不方便</td>
-                <td>官方订阅对支付方式和地区有要求。</td>
-              </tr>
-              <tr>
-                <td>配置复杂</td>
-                <td>新手分不清官方订阅、中转 API、客户端和 cc-switch。</td>
-              </tr>
-              <tr>
-                <td>使用链路割裂</td>
-                <td>写代码和生成图片经常要切换不同工具。</td>
-              </tr>
+              <tr><td>网络访问麻烦</td><td>官方服务访问不稳定，需要自己处理网络环境。</td></tr>
+              <tr><td>注册门槛高</td><td>可能遇到地区、账号、手机号等限制。</td></tr>
+              <tr><td>手机号验证麻烦</td><td>海外手机号、验证码、虚拟号和风控问题经常卡住。</td></tr>
+              <tr><td>支付不方便</td><td>官方订阅对支付方式和地区有要求。</td></tr>
+              <tr><td>配置复杂</td><td>新手分不清官方订阅、中转 API、客户端和 cc-switch。</td></tr>
+              <tr><td>使用链路割裂</td><td>写代码和生成图片经常要切换不同工具。</td></tr>
             </tbody>
           </table>
         </div>
@@ -590,27 +792,27 @@
 
     <section class="section" id="solution">
       <div class="container">
-        <div class="section-title">
+        <div class="section-title" data-reveal>
           <span class="tiny-tag">02 解决方案</span>
           <h2>Codex 国内站把入口变短，把能力放到一起</h2>
           <p class="muted">它不是 OpenAI 官方订阅，而是第三方中转方案；核心价值是更低门槛、更低成本、更快跑通。</p>
         </div>
         <div class="grid-3">
-          <article class="card pixel-box">
+          <article class="card lift" data-reveal>
             <h3>无需魔法</h3>
             <p class="muted">很多用户只是想让 AI 改代码、做网页、写工具、生成素材，不想把时间浪费在网络环境和配置排查上。</p>
           </article>
-          <article class="card pixel-box">
+          <article class="card lift" data-reveal>
             <h3>无需海外手机号</h3>
             <p class="muted">降低海外服务注册门槛，不用反复处理收不到验证码、虚拟号被拦截、换网络触发风控等问题。</p>
           </article>
-          <article class="card pixel-box">
+          <article class="card lift" data-reveal>
             <h3>一半价格</h3>
-            <p class="muted">Codex&GPTimage2一个月套餐可用于 GPT-6.3 Astra 最新旗舰和 GPTimage2，适合不想单独折腾官方订阅、图像模型和 API 配置的人。</p>
+            <p class="muted">Codex&amp;GPTimage2一个月套餐可用于 GPT-6.3 Astra 最新旗舰和 GPTimage2，适合不想单独折腾官方订阅、图像模型和 API 配置的人。</p>
           </article>
         </div>
         <div class="compare-grid" style="margin-top: 18px;">
-          <article class="compare-card pixel-box">
+          <article class="compare-card" data-reveal>
             <h3>GPT-6.3 Astra 最新旗舰能做什么</h3>
             <ul class="pixel-list">
               <li>端到端编程、代码迁移与 Bug 修复（代码迁移基准 89.6%）</li>
@@ -620,7 +822,7 @@
               <li>更有创意的前端设计、长文档整理与多步骤任务规划</li>
             </ul>
           </article>
-          <article class="compare-card pixel-box">
+          <article class="compare-card" data-reveal>
             <h3>GPTimage2 能做什么</h3>
             <ul class="pixel-list">
               <li>公众号配图、小红书封面和网站首图</li>
@@ -635,13 +837,13 @@
 
     <section class="section" id="download">
       <div class="container">
-        <div class="section-title">
+        <div class="section-title" data-reveal>
           <span class="tiny-tag">03 下载</span>
           <h2>先下载 Codex Desktop App，再配置国内站套餐</h2>
           <p class="muted">README 中提供了国内官网、购买入口和桌面端下载方式。</p>
         </div>
         <div class="grid-3">
-          <article class="card pixel-box">
+          <article class="card lift" data-reveal>
             <h3>国内官网入口</h3>
             <p class="muted">进入国内站后按教程完成配置。</p>
             <div class="link-list">
@@ -653,14 +855,14 @@
               <a class="blue-link" href="https://news.maynorai.asia/blog/codex-china-gpt-5-6-launch" target="_blank" rel="noopener noreferrer">完整教程：https://news.maynorai.asia/blog/codex-china-gpt-5-6-launch</a>
             </div>
           </article>
-          <article class="card pixel-box">
+          <article class="card lift" data-reveal>
             <h3>Mac 用户</h3>
             <p class="muted">官方 macOS 下载链接：</p>
             <div class="link-list">
               <a class="blue-link" href="https://persistent.oaistatic.com/codex-app-prod/Codex.dmg" target="_blank" rel="noopener noreferrer">下载 Codex.dmg</a>
             </div>
           </article>
-          <article class="card pixel-box">
+          <article class="card lift" data-reveal>
             <h3>Windows 用户</h3>
             <p class="muted">可通过微软商店下载安装，也可以使用 README 中的本地安装包。</p>
             <div class="link-list">
@@ -673,31 +875,31 @@
 
     <section class="section" id="usecases">
       <div class="container">
-        <div class="section-title">
+        <div class="section-title" data-reveal>
           <span class="tiny-tag">04 适合人群</span>
           <h2>从小白到独立开发者，都可以先从小任务跑通</h2>
           <p class="muted">Codex 的价值不是只会写代码，而是把很多原本需要程序员完成的事情变成自然语言任务。</p>
         </div>
         <div class="grid-4">
-          <article class="card pixel-box">
+          <article class="card lift" data-reveal>
             <h3>Codex 小白用户</h3>
             <p class="muted">不用先解决网络、手机号、支付和 API 术语，按教程配置即可开始。</p>
           </article>
-          <article class="card pixel-box">
+          <article class="card lift" data-reveal>
             <h3>独立开发者</h3>
             <p class="muted">一个人处理前端、后端、文档、部署、GitHub、脚本、产品文案和图片素材。</p>
           </article>
-          <article class="card pixel-box">
+          <article class="card lift" data-reveal>
             <h3>内容创作者</h3>
             <p class="muted">用 GPTimage2 生成封面、配图、视觉图，再用 Codex 整理 Markdown、网页和多语言版本。</p>
           </article>
-          <article class="card pixel-box">
+          <article class="card lift" data-reveal>
             <h3>AI 工具重度用户</h3>
             <p class="muted">减少账号、费用、配置和模型切换带来的分散感，让写代码和做图更连贯。</p>
           </article>
         </div>
         <div class="grid-3" style="margin-top: 18px;">
-          <article class="tip pixel-box">
+          <article class="tip lift" data-reveal>
             <h3>新手任务</h3>
             <ul class="pixel-list">
               <li>修改网页标题</li>
@@ -705,7 +907,7 @@
               <li>添加购买链接</li>
             </ul>
           </article>
-          <article class="tip pixel-box">
+          <article class="tip lift" data-reveal>
             <h3>进阶任务</h3>
             <ul class="pixel-list">
               <li>增加英文版页面</li>
@@ -713,7 +915,7 @@
               <li>整理 GitHub 项目介绍</li>
             </ul>
           </article>
-          <article class="tip pixel-box">
+          <article class="tip lift" data-reveal>
             <h3>真实工作流</h3>
             <ul class="pixel-list">
               <li>描述目标</li>
@@ -727,64 +929,36 @@
 
     <section class="section" id="surfaces">
       <div class="container">
-        <div class="section-title">
+        <div class="section-title" data-reveal>
           <span class="tiny-tag">05 入口地图</span>
           <h2>真正用起来，不是只有一个入口</h2>
           <p class="muted">国内站解决的是“怎么低门槛开始”，但用好 Codex 还要知道不同任务该放到哪个入口里。</p>
         </div>
-        <div class="table-wrap pixel-box">
+        <div class="table-wrap" data-reveal>
           <table>
             <thead>
-              <tr>
-                <th>入口</th>
-                <th>更适合什么</th>
-                <th>典型任务</th>
-              </tr>
+              <tr><th>入口</th><th>更适合什么</th><th>典型任务</th></tr>
             </thead>
             <tbody>
-              <tr>
-                <td>桌面 App</td>
-                <td>本地多任务工作台</td>
-                <td>管理项目文件夹、开 Thread、用 Skills、跑自动化任务</td>
-              </tr>
-              <tr>
-                <td>CLI</td>
-                <td>贴近终端和本地仓库</td>
-                <td>修 bug、跑命令、补测试、解释项目结构</td>
-              </tr>
-              <tr>
-                <td>Cloud / Web</td>
-                <td>后台长任务和仓库协作</td>
-                <td>连接 GitHub、分析仓库、生成 PR</td>
-              </tr>
-              <tr>
-                <td>IDE</td>
-                <td>编辑器上下文里的局部修改</td>
-                <td>解释代码、改当前文件、做局部审查</td>
-              </tr>
-              <tr>
-                <td>ChatGPT 手机端</td>
-                <td>离开电脑后继续跟进</td>
-                <td>看进度、回复问题、审批操作、调整方向</td>
-              </tr>
-              <tr>
-                <td>MCP / 插件</td>
-                <td>连接外部工具和数据源</td>
-                <td>浏览器、Notion、Figma、飞书、GitHub、文件系统</td>
-              </tr>
+              <tr><td>桌面 App</td><td>本地多任务工作台</td><td>管理项目文件夹、开 Thread、用 Skills、跑自动化任务</td></tr>
+              <tr><td>CLI</td><td>贴近终端和本地仓库</td><td>修 bug、跑命令、补测试、解释项目结构</td></tr>
+              <tr><td>Cloud / Web</td><td>后台长任务和仓库协作</td><td>连接 GitHub、分析仓库、生成 PR</td></tr>
+              <tr><td>IDE</td><td>编辑器上下文里的局部修改</td><td>解释代码、改当前文件、做局部审查</td></tr>
+              <tr><td>ChatGPT 手机端</td><td>离开电脑后继续跟进</td><td>看进度、回复问题、审批操作、调整方向</td></tr>
+              <tr><td>MCP / 插件</td><td>连接外部工具和数据源</td><td>浏览器、Notion、Figma、飞书、GitHub、文件系统</td></tr>
             </tbody>
           </table>
         </div>
         <div class="grid-3" style="margin-top: 18px;">
-          <article class="tip pixel-box">
+          <article class="tip lift" data-reveal>
             <h3>国内站先解决入口</h3>
             <p class="muted">先把账号、网络、套餐、配置这几步跑通，再进入桌面 App 或 CLI 做真实任务。</p>
           </article>
-          <article class="tip pixel-box">
+          <article class="tip lift" data-reveal>
             <h3>手机端不是远程桌面</h3>
             <p class="muted">它更像随身工作台，适合查看进度、回复澄清、审批操作；最终 diff review 仍建议回到电脑上做。</p>
           </article>
-          <article class="tip pixel-box">
+          <article class="tip lift" data-reveal>
             <h3>新手推荐顺序</h3>
             <p class="muted">先用桌面 App 跑通小任务，再理解 CLI 和 AGENTS.md，最后再接 MCP、自动化和云端长任务。</p>
           </article>
@@ -794,44 +968,20 @@
 
     <section class="section" id="compare">
       <div class="container">
-        <div class="section-title">
+        <div class="section-title" data-reveal>
           <span class="tiny-tag">06 对比</span>
           <h2>和官方订阅有什么区别</h2>
           <p class="muted">这里要说清楚：国内站不是 OpenAI 官方订阅，它的价值在于快速可用、低门槛和价格。</p>
         </div>
-        <div class="table-wrap pixel-box">
+        <div class="table-wrap" data-reveal>
           <table>
             <thead>
-              <tr>
-                <th>方案</th>
-                <th>是否官方订阅</th>
-                <th>是否需要魔法</th>
-                <th>是否需要手机号</th>
-                <th>适合人群</th>
-              </tr>
+              <tr><th>方案</th><th>是否官方订阅</th><th>是否需要魔法</th><th>是否需要手机号</th><th>适合人群</th></tr>
             </thead>
             <tbody>
-              <tr>
-                <td>官方订阅</td>
-                <td>是</td>
-                <td>通常需要自备</td>
-                <td>可能需要</td>
-                <td>追求官方原生体验的人</td>
-              </tr>
-              <tr>
-                <td>Codex 国内站</td>
-                <td>第三方中转</td>
-                <td>不需要</td>
-                <td>不需要海外手机号</td>
-                <td>想快速使用的人</td>
-              </tr>
-              <tr>
-                <td>cc-switch + 中转 API</td>
-                <td>第三方中转</td>
-                <td>不需要</td>
-                <td>不需要海外手机号</td>
-                <td>想自己配置客户端的人</td>
-              </tr>
+              <tr><td>官方订阅</td><td>是</td><td>通常需要自备</td><td>可能需要</td><td>追求官方原生体验的人</td></tr>
+              <tr><td>Codex 国内站</td><td>第三方中转</td><td>不需要</td><td>不需要海外手机号</td><td>想快速使用的人</td></tr>
+              <tr><td>cc-switch + 中转 API</td><td>第三方中转</td><td>不需要</td><td>不需要海外手机号</td><td>想自己配置客户端的人</td></tr>
             </tbody>
           </table>
         </div>
@@ -840,54 +990,54 @@
 
     <section class="section" id="process">
       <div class="container">
-        <div class="section-title">
+        <div class="section-title" data-reveal>
           <span class="tiny-tag">07 流程</span>
           <h2>推荐按这条路径开始</h2>
           <p class="muted">第一次使用 Codex，不建议一上来做大项目。先跑通一个小而明确的任务，最快建立手感。</p>
         </div>
         <div class="grid-2">
-          <article class="step pixel-box">
+          <article class="step lift" data-reveal>
             <span class="step-index">STEP 1</span>
             <h3>购买套餐</h3>
-            <p class="muted">购买 Codex&GPTimage2一个月套餐，降低账号、模型和图像能力的配置门槛。</p>
+            <p class="muted">购买 Codex&amp;GPTimage2一个月套餐，降低账号、模型和图像能力的配置门槛。</p>
           </article>
-          <article class="step pixel-box">
+          <article class="step lift" data-reveal>
             <span class="step-index">STEP 2</span>
             <h3>按教程配置</h3>
             <p class="muted">进入国内站，按教程完成配置，再下载并打开 Codex Desktop App。</p>
           </article>
-          <article class="step pixel-box">
+          <article class="step lift" data-reveal>
             <span class="step-index">STEP 3</span>
             <h3>新建项目文件夹</h3>
             <p class="muted">让 Codex 能看到要处理的文件，真实项目和练习项目分开放。</p>
           </article>
-          <article class="step pixel-box">
+          <article class="step lift" data-reveal>
             <span class="step-index">STEP 4</span>
             <h3>新建 Thread</h3>
             <p class="muted">输入任务，让 Codex 先 Plan，确认后执行，再本地检查结果。</p>
           </article>
         </div>
-        <div class="code" style="margin-top: 18px;">购买 Codex&GPTimage2一个月套餐
--> 按教程完成配置
--> 下载 Codex Desktop App
--> 新建项目文件夹
--> 新建 Thread
--> 输入任务
--> 让 Codex 先 Plan
--> 确认后执行
--> 本地检查结果</div>
+        <div class="code" style="margin-top: 18px;" data-reveal>购买 Codex&amp;GPTimage2一个月套餐
+→ 按教程完成配置
+→ 下载 Codex Desktop App
+→ 新建项目文件夹
+→ 新建 Thread
+→ 输入任务
+→ 让 Codex 先 Plan
+→ 确认后执行
+→ 本地检查结果</div>
       </div>
     </section>
 
     <section class="section" id="playbook">
       <div class="container">
-        <div class="section-title">
+        <div class="section-title" data-reveal>
           <span class="tiny-tag">08 方法模板</span>
           <h2>入口跑通之后，靠方法让 Codex 稳定交付</h2>
           <p class="muted">从“买了能用”到“真的帮你干活”，中间差的是任务写法、项目规则和安全边界。</p>
         </div>
         <div class="grid-3">
-          <article class="card pixel-box">
+          <article class="card lift" data-reveal>
             <h3>任务六要素</h3>
             <ul class="pixel-list">
               <li>目标：一句话说明结果</li>
@@ -898,7 +1048,7 @@
               <li>交付：要求总结改动和风险</li>
             </ul>
           </article>
-          <article class="card pixel-box">
+          <article class="card lift" data-reveal>
             <h3>AGENTS.md</h3>
             <p class="muted">把项目规则写进仓库根目录，让 Codex 每次进项目都知道命令、风格、边界和验证方式。</p>
             <div class="code"># AGENTS.md
@@ -908,7 +1058,7 @@
 ## 安全边界
 ## 交付要求</div>
           </article>
-          <article class="card pixel-box">
+          <article class="card lift" data-reveal>
             <h3>安全边界</h3>
             <p class="muted">低风险任务自动化，高风险任务人工确认。删除、部署、数据库、支付、认证、密钥和生产资源都不要无脑放行。</p>
             <div class="code">先说明命令和影响文件
@@ -917,41 +1067,17 @@
 除非用户明确确认</div>
           </article>
         </div>
-        <div class="table-wrap pixel-box" style="margin-top: 18px;">
+        <div class="table-wrap" style="margin-top: 18px;" data-reveal>
           <table>
             <thead>
-              <tr>
-                <th>真实场景</th>
-                <th>Codex 可以怎么用</th>
-                <th>验证重点</th>
-              </tr>
+              <tr><th>真实场景</th><th>Codex 可以怎么用</th><th>验证重点</th></tr>
             </thead>
             <tbody>
-              <tr>
-                <td>PPT / 演示文稿</td>
-                <td>生成结构、页面文案和初版素材</td>
-                <td>结构、视觉统一、导出效果</td>
-              </tr>
-              <tr>
-                <td>Obsidian / 知识库</td>
-                <td>整理文章、建立索引、生成选题池</td>
-                <td>文件路径、链接、来源准确性</td>
-              </tr>
-              <tr>
-                <td>浏览器自动化</td>
-                <td>检查网页、填写测试表单、截图验证</td>
-                <td>页面状态、点击路径、是否误提交</td>
-              </tr>
-              <tr>
-                <td>Figma / Notion / 飞书</td>
-                <td>读取设计稿、知识库或协作数据</td>
-                <td>权限范围、字段映射、写回位置</td>
-              </tr>
-              <tr>
-                <td>GitHub Actions CI</td>
-                <td>分析失败日志、定位原因、提出最小修复</td>
-                <td>失败复现、测试通过、PR 描述清楚</td>
-              </tr>
+              <tr><td>PPT / 演示文稿</td><td>生成结构、页面文案和初版素材</td><td>结构、视觉统一、导出效果</td></tr>
+              <tr><td>Obsidian / 知识库</td><td>整理文章、建立索引、生成选题池</td><td>文件路径、链接、来源准确性</td></tr>
+              <tr><td>浏览器自动化</td><td>检查网页、填写测试表单、截图验证</td><td>页面状态、点击路径、是否误提交</td></tr>
+              <tr><td>Figma / Notion / 飞书</td><td>读取设计稿、知识库或协作数据</td><td>权限范围、字段映射、写回位置</td></tr>
+              <tr><td>GitHub Actions CI</td><td>分析失败日志、定位原因、提出最小修复</td><td>失败复现、测试通过、PR 描述清楚</td></tr>
             </tbody>
           </table>
         </div>
@@ -960,32 +1086,32 @@
 
     <section class="section" id="faq">
       <div class="container">
-        <div class="section-title">
+        <div class="section-title" data-reveal>
           <span class="tiny-tag">09 FAQ</span>
           <h2>常见问题</h2>
         </div>
         <div class="grid-3">
-          <article class="command pixel-box">
+          <article class="command lift" data-reveal>
             <h3>需要魔法吗？</h3>
             <p class="muted">不需要。国内站和第三方中转方案的核心优势之一就是无需自备魔法。</p>
           </article>
-          <article class="command pixel-box">
+          <article class="command lift" data-reveal>
             <h3>需要海外手机号吗？</h3>
             <p class="muted">不需要海外手机号，这对很多国内用户来说是关键的门槛降低。</p>
           </article>
-          <article class="command pixel-box">
+          <article class="command lift" data-reveal>
             <h3>这是 OpenAI 官方订阅吗？</h3>
             <p class="muted">不是。它是第三方中转方案；追求完全官方原生体验的人可以走官方订阅。</p>
           </article>
-          <article class="command pixel-box">
+          <article class="command lift" data-reveal>
             <h3>可以用 GPT-6.3 Astra 吗？</h3>
             <p class="muted">可以。2026-12 最新旗舰 GPT-6.3 Astra 已在 ChatGPT 与 Codex 中向 Plus / Pro / Business / Edu / Enterprise 用户逐步推出，支持原生音视频理解与持续模式（∞）；Codex 内可用模型选择器或 <code>/model</code> 切换，API 模型名为 <code>gpt-6.3-astra</code>。第三方中转套餐能否使用，请以账号内实际模型列表为准。</p>
           </article>
-          <article class="command pixel-box">
+          <article class="command lift" data-reveal>
             <h3>可以用 GPTimage2 吗？</h3>
             <p class="muted">可以。套餐包含 GPTimage2 能力，适合图片、封面、配图和广告素材等视觉内容。</p>
           </article>
-          <article class="command pixel-box">
+          <article class="command lift" data-reveal>
             <h3>不会写代码适合吗？</h3>
             <p class="muted">适合。Codex 可以把很多原本需要程序员完成的事情，变成自然语言推进的任务。</p>
           </article>
@@ -995,23 +1121,26 @@
 
     <section class="section" id="summary">
       <div class="container">
-        <div class="section-title">
+        <div class="section-title" data-reveal>
           <span class="tiny-tag">10 总结</span>
           <h2>更低门槛开始使用 Codex，更快进入 AI Agent 工作流</h2>
         </div>
-        <div class="quote pixel-box">
+        <div class="quote pixel-box" data-reveal>
           <p class="lead">Codex 国内站主要解决国内用户最现实的入口问题：不想折腾魔法、不想卡手机号、不想处理复杂支付、不想研究一堆配置，同时想更低成本用上 GPT-6.3 Astra 最新旗舰和 GPTimage2。它不是又一个普通 AI 工具入口，更像是一条更短的开始路径。</p>
           <div class="hero-actions">
-            <a class="button button-secondary" href="https://chatgpt-plus.top/list/#/home" target="_blank" rel="noopener noreferrer">GPT 使用</a>
-            <a class="button button-secondary" href="https://gemini-ultra.top/list/#/home" target="_blank" rel="noopener noreferrer">Gemini 使用</a>
-            <a class="button button-primary" href="https://momoai.asia/login" target="_blank" rel="noopener noreferrer">进入国内官网</a>
-            <a class="button button-secondary" href="https://codex.trygpt.asia/login" target="_blank" rel="noopener noreferrer">备用 1</a>
-            <a class="button button-secondary" href="https://codex.trygpt.asia" target="_blank" rel="noopener noreferrer">备用 2</a>
-            <a class="button button-secondary" href="https://codex.trygpt.asia" target="_blank" rel="noopener noreferrer">备用 3</a>
-            <a class="button button-secondary" href="https://codex.trygpt.asia" target="_blank" rel="noopener noreferrer">备用 4</a>
-            <a class="button button-secondary" href="https://wzyp.cn/item/aus7lo" target="_blank" rel="noopener noreferrer">购买 Codex&GPTimage2一个月套餐</a>
-            <a class="button button-secondary" href="https://momoai.czvip.cn/products/codex" target="_blank" rel="noopener noreferrer">备用店铺</a>
-            <a class="button" href="https://news.maynorai.asia/blog/codex-china-gpt-5-6-launch" target="_blank" rel="noopener noreferrer">查看完整教程</a>
+            <a class="btn btn-primary btn-lg" href="https://momoai.asia/login" target="_blank" rel="noopener noreferrer">进入国内官网 <span aria-hidden="true">→</span></a>
+            <a class="btn btn-accent" href="https://wzyp.cn/item/aus7lo" target="_blank" rel="noopener noreferrer">购买 Codex&amp;GPTimage2 一个月套餐</a>
+          </div>
+          <div class="quick-links" aria-label="更多入口">
+            <span>更多：</span>
+            <a href="https://chatgpt-plus.top/list/#/home" target="_blank" rel="noopener noreferrer">GPT 使用</a>
+            <a href="https://gemini-ultra.top/list/#/home" target="_blank" rel="noopener noreferrer">Gemini 使用</a>
+            <a href="https://news.maynorai.asia/blog/codex-china-gpt-5-6-launch" target="_blank" rel="noopener noreferrer">查看完整教程</a>
+            <a href="https://momoai.czvip.cn/products/codex" target="_blank" rel="noopener noreferrer">备用店铺</a>
+            <a href="https://codex.trygpt.asia/login" target="_blank" rel="noopener noreferrer">备用 1</a>
+            <a href="https://codex.trygpt.asia" target="_blank" rel="noopener noreferrer">备用 2</a>
+            <a href="https://codex.trygpt.asia" target="_blank" rel="noopener noreferrer">备用 3</a>
+            <a href="https://codex.trygpt.asia" target="_blank" rel="noopener noreferrer">备用 4</a>
           </div>
         </div>
       </div>
@@ -1020,11 +1149,11 @@
 
   <footer class="footer">
     <div class="container footer-grid">
-      <div class="footer-card pixel-box">
+      <div class="footer-card">
         <h3>Codex 国内站</h3>
         <p class="muted">无需魔法、无需海外手机号，一半价格用上 GPT-6.3 Astra 最新旗舰和 GPTimage2。</p>
       </div>
-      <div class="footer-card pixel-box">
+      <div class="footer-card">
         <h3>入口</h3>
         <div class="link-list">
           <a class="blue-link" href="https://momoai.asia/login" target="_blank" rel="noopener noreferrer">国内官网</a>
@@ -1032,16 +1161,49 @@
           <a class="blue-link" href="https://codex.trygpt.asia" target="_blank" rel="noopener noreferrer">备用入口 2</a>
           <a class="blue-link" href="https://codex.trygpt.asia" target="_blank" rel="noopener noreferrer">备用入口 3</a>
           <a class="blue-link" href="https://codex.trygpt.asia" target="_blank" rel="noopener noreferrer">备用入口 4</a>
-          <a class="blue-link" href="https://wzyp.cn/item/aus7lo" target="_blank" rel="noopener noreferrer">Codex&GPTimage2一个月套餐</a>
+          <a class="blue-link" href="https://wzyp.cn/item/aus7lo" target="_blank" rel="noopener noreferrer">Codex&amp;GPTimage2一个月套餐</a>
           <a class="blue-link" href="https://momoai.czvip.cn/products/codex" target="_blank" rel="noopener noreferrer">备用店铺</a>
           <a class="blue-link" href="https://news.maynorai.asia/blog/codex-china-gpt-5-6-launch" target="_blank" rel="noopener noreferrer">完整教程</a>
         </div>
       </div>
-      <div class="footer-card pixel-box">
+      <div class="footer-card">
         <h3>说明</h3>
         <small>页面内容根据 GitHub README 更新；国内站为第三方中转方案，不是 OpenAI 官方订阅。</small>
       </div>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var bar = document.getElementById("progress");
+      var ticking = false;
+      function updateProgress() {
+        ticking = false;
+        var h = document.documentElement;
+        var max = h.scrollHeight - h.clientHeight;
+        if (bar) bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, h.scrollTop / max) : 0) + ")";
+      }
+      window.addEventListener("scroll", function () {
+        if (!ticking) { ticking = true; window.requestAnimationFrame(updateProgress); }
+      }, { passive: true });
+      updateProgress();
+
+      var items = document.querySelectorAll("[data-reveal]");
+      if (reduce || !("IntersectionObserver" in window)) {
+        items.forEach(function (el) { el.classList.add("is-in"); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
+      items.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
 </body>
 </html>
