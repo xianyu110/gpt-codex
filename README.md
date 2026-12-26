@@ -1,6 +1,6 @@
 # 写给 Codex 小白用户的全网最详细教程：从 0 到 1，把 Codex 真正用起来
 
-**更新时间：2026-12-17**
+**更新时间：2026-12-26**
 **作者：MaynorAI**
 
 如果你最近经常刷到 **Codex**，但又总觉得它离自己很远，这篇文章就是写给你的。
@@ -27,7 +27,7 @@
 - **README 里的图片全部保留，不省略**
 - **重点信息全部加粗，阅读更省力**
 - **能做成表格的尽量做成表格**
-- **补充 GPT-5.6 Sol / Terra / Luna 的最新官方信息，并跟进 2026-12 最新旗舰 GPT-6.3 Astra**
+- **以 2026-12 最新旗舰 GPT-6.3 Astra 为主线更新模型说明，并保留 GPT-5.6 Sol / Terra / Luna 等历史脉络**
 
 > **真正写给 Codex 小白用户、能从认知到上手一口气讲清楚的长文**
 
@@ -77,7 +77,7 @@
 | 特性 | Codex | Claude Code |
 |------|-------|-------------|
 | **开发商** | **OpenAI** | **Anthropic** |
-| **底层模型** | **GPT-6.3 Astra（最新旗舰）/ GPT-5.6 Sol / Terra / Luna** | **Claude Opus 4.6** |
+| **底层模型** | **GPT-6.3 Astra（2026-12 最新旗舰）/ GPT-5.6 Sol / Terra / Luna** | **Claude Opus 5.6 / 5.5** |
 | **定位** | **编程 Agent（趋近通用 Agent）** | **编程 Agent** |
 
 > **Codex 本质上不是"聊天工具的升级版"，而是"执行型 AI"的一个成熟形态。**
@@ -103,16 +103,16 @@
 
 编程 Agent 的终点，越来越接近通用 Agent。
 
-### 1.3 模型对比：GPT-5.6 Sol / Terra / Luna 到底是什么定位？
+### 1.3 模型对比：GPT-6.3 Astra 与 Codex 模型谱系
 
 Codex 和 Claude Code 都是上层应用，真正驱动它们的是底层模型：
 
 | 产品 | 模型 | 特点 |
 |------|------|------|
-| **Codex** | **GPT-6.3 Astra / GPT-5.6 Sol / Terra / Luna** | **GPT-6.3 Astra 是 2026-12 最新旗舰模型**（编程、视觉、音视频与持续模式全面升级）；GPT-5.6 Sol / Terra / Luna 为同期主线旗舰，兼顾推理、编程 Agent、知识工作和长链路任务 |
-| **Claude Code** | **Claude Opus 4.6** | **通用能力和前端审美通常更强** |
+| **Codex** | **GPT-6.3 Astra / GPT-5.6 Sol / Terra / Luna** | **GPT-6.3 Astra 是 2026-12 最新旗舰模型**（编程、视觉设计、原生音视频理解与持续模式全面升级）；GPT-5.6 Sol / Terra / Luna 为 2026-04 主线旗舰，兼顾推理、编程 Agent、知识工作和长链路任务 |
+| **Claude Code** | **Claude Opus 5.6 / 5.5** | **通用能力与前端审美仍有优势，可与 Codex 搭配使用** |
 
-> ⚠️ **不要再把 Codex 只理解成 GPT-5.3-codex。GPT-5.6 Sol / Terra / Luna 让它更接近“强推理 + 强执行”的工程 Agent。**
+> ⚠️ **不要再把 Codex 只理解成 GPT-5.3-codex。2026-12 最新旗舰是 GPT-6.3 Astra：编程、视觉设计、原生音视频理解与持续模式全面升级，更接近“能规划 + 能执行 + 能复盘”的工程负责人。**
 
 在以下场景它会很强：
 
@@ -122,37 +122,37 @@ Codex 和 Claude Code 都是上层应用，真正驱动它们的是底层模型�
 - **命令执行**
 - **技术任务拆解**
 
-过去的 GPT-5.3-codex 更像“纯编程工人”；现在的 GPT-5.6 Sol / Terra / Luna 更像“工程负责人”：能规划、能执行、能检查，也更适合长上下文和多阶段任务。
+从 GPT-5.3-codex 的“纯编程工人”，到 GPT-5.6 Sol / Terra / Luna 的“工程负责人”，再到 GPT-6.3 Astra 的“端到端构建者”：能规划、能执行、能检查，还能持续数小时自主推进长链路任务。
 
 ![图片](https://upload.maynor1024.live/file/1797485424252_1774358257887_image.png#imgIndex=8)
 
-### 1.4 GPT-5.6 Sol / Terra / Luna 补充说明（基于 OpenAI 官方信息）
+### 1.4 上一代主线：GPT-5.6 Sol / Terra / Luna（2026-04）
 
 如果你只看旧版 README，很容易得到一个印象：**Codex = GPT-5.3-codex**。
 
-但在 **2026-04-23**，OpenAI 官方已经发布 **GPT-5.6 Sol / Terra / Luna**。官方定位可以概括成一句话：
+但在 **2026-04-23**，OpenAI 官方已经发布 **GPT-5.6 Sol / Terra / Luna**，这是当时最强的 Agentic Coding 模型之一（2026-12 已由 GPT-6.3 Astra 接替旗舰位置）：
 
-> **GPT-5.6 Sol / Terra / Luna 是 OpenAI 最新旗舰模型，也是目前最强的 Agentic Coding 模型。**
+> **GPT-5.6 Sol / Terra / Luna 让 Codex 从“写代码”走向“强推理 + 强执行的工程 Agent”。**
 
 这次更新和 Codex 关系非常直接：
 
 - **GPT-5.6 Sol / Terra / Luna 已进入 ChatGPT 和 Codex**，Plus、Pro、Business、Enterprise 等账号可在 ChatGPT 和 Codex 中使用
 - Codex 侧可用人群还包括 **Edu 和 Go**，上下文窗口扩展到 **400K tokens**
 - Codex 提供新的 **Fast mode**，速度约 **1.5 倍**，但 token 成本约 **2.5 倍**，适合赶时间的任务
-- 官方 API 文档目前也已将 **GPT-5.6 Sol / Terra / Luna** 标为最新旗舰模型；实际能否调用，以你账号的模型列表和官方文档为准
+- 官方 API 文档当时将 **GPT-5.6 Sol / Terra / Luna** 标为最新旗舰；**目前最新旗舰已更新为 GPT-6.3 Astra**，实际能否调用以你账号的模型列表和官方文档为准
 
 GPT-5.6 Sol / Terra / Luna 对 Codex 的意义，不只是“模型名换新”。它重点加强的是这些能力：
 
 | 维度 | 旧认知 | GPT-5.6 Sol / Terra / Luna 最新补充 |
 |------|--------|------------------|
-| **Codex 主打模型认知** | **GPT-5.3-codex** | **GPT-5.6 Sol / Terra / Luna 已成为最新旗舰选择** |
+| **Codex 主打模型认知** | **GPT-5.3-codex** | **GPT-5.6 Sol / Terra / Luna 成为当时主线，现已由 GPT-6.3 Astra 接替** |
 | **模型风格** | **纯编程特化** | **强推理 + 强执行 + 更稳的工具使用** |
 | **适合场景** | **代码生成、重构、工程任务** | **复杂工程、长上下文、多阶段任务、调试与验证闭环** |
 | **对小白的意义** | **更像专业编码工具** | **更像能拆任务、改文件、跑检查的工程负责人** |
 
 一句话总结：
 
-> **如果 GPT-5.3-codex 让 Codex 像一个很强的代码工人，那么 GPT-5.6 Sol / Terra / Luna 正在让它更像一个会规划、会执行、会复盘的工程负责人。**
+> **如果 GPT-5.3-codex 让 Codex 像一个很强的代码工人，那么 GPT-5.6 Sol / Terra / Luna 让它更像工程负责人，而 GPT-6.3 Astra 则进一步具备端到端构建、原生音视频理解与持续模式。**
 
 **官方参考：**
 
@@ -197,7 +197,9 @@ GPT-5.6 Sol / Terra / Luna 对 Codex 的意义，不只是“模型名换新”�
 - **逐步推出范围**：ChatGPT 和 Codex 中向所有 Plus、Pro、Business、Edu、Enterprise 用户开放
 - **API 模型名**：`gpt-6.3-astra`
 - **API 定价**（每百万 Token，与 GPT-6.2 Astra 持平）：输入 **$8**、缓存输入 **$0.40**、输出 **$40**
-- **使用方式**：桌面端在输入框下选择 GPT-6.3 Astra（有 Power 滑块则开 Advanced）；Codex 用模型选择器或 `/model`；API 用 Responses API
+- **使用方式**：桌面端在输入框下选择 GPT-6.3 Astra（有 Power 滑块则开 Advanced）；Codex 用模型选择器或 `/model`；API 用 Responses API（模型名 `gpt-6.3-astra`）
+- **开启持续模式**：在 ChatGPT 桌面应用选择 GPT-6.3 Astra 后，点推理滑块旁的 **∞**；Responses API 持续推理 Beta 最长可处理 24 小时
+> ⚠️ **开启持续模式后 Token 用量可能大幅增加**，建议只在目标明确的长任务中使用。
 
 > ⚠️ **模型权限会随地区、账号、套餐和灰度节奏变化。** 第三方中转套餐能否使用 GPT-6.3 Astra，请以你账号内实际模型列表和官方页面为准。
 
@@ -210,13 +212,13 @@ GPT-5.6 Sol / Terra / Luna 对 Codex 的意义，不只是“模型名换新”�
 
 ### 1.6 会员权限对比
 
-| 会员类型 | Codex 可用模型 |
-|----------|----------------|
-| **Plus / Pro / Business / Enterprise** | ✅ **GPT-5.6 Sol / Terra / Luna 可在 ChatGPT 和 Codex 中使用** |
-| **Edu / Go** | ✅ **官方发布页列入 Codex 可用范围** |
-| **免费用户** | ⚠️ **官方 GPT-5.6 Sol / Terra / Luna Codex 可用列表未明确包含，建议以账号内模型列表为准** |
+| 会员类型 | Codex 可用模型（2026-12 官方口径） |
+|----------|-----------------------------------|
+| **Plus / Pro / Business / Edu / Enterprise** | ✅ **GPT-6.3 Astra 已在 ChatGPT 与 Codex 中逐步推出**（同时仍可使用 GPT-5.6 Sol / Terra / Luna 等模型） |
+| **Go** | ⚠️ **GPT-5.6 时期列入 Codex 可用范围；GPT-6.3 Astra 官方发布页未明确列出 Go**，以账号内模型列表为准 |
+| **免费用户** | ⚠️ **官方 GPT-6.3 Astra 发布页未明确包含免费用户**，建议以账号内模型列表为准 |
 
-> ⚠️ **模型权限会随地区、账号、套餐和灰度节奏变化。** 这部分只写官方在 **2026-04-23** 发布 GPT-5.6 Sol / Terra / Luna 时明确给出的信息；实际可用模型，以 **OpenAI 官方页面**和**你账号里的实际模型列表**为准。
+> ⚠️ **模型权限会随地区、账号、套餐和灰度节奏变化。** 以上依据 OpenAI **2026-12 发布 GPT-6.3 Astra** 与 **2026-04 发布 GPT-5.6 Sol / Terra / Luna** 的官方说明整理；第三方中转套餐能否使用，以**你账号里的实际模型列表**和官方文档为准。
 
 ---
 
@@ -893,6 +895,8 @@ Plan Mode 干的事，就是先帮你把这些理顺。
 
 > **平时用 High，难活用 Extra High。**
 
+> 🆕 **GPT-6.3 Astra 新增持续模式（∞）**：在推理滑块旁点 ∞，可让模型连续数小时自主推进同一任务，适合目标明确的长任务；Token 用量可能大幅增加。
+
 ---
 
 ## 八、开始 Vibe Coding
@@ -947,8 +951,8 @@ README 也很坦诚，没有故意把 Codex 神化：
 
 | 方案 | 适用条件 |
 |------|----------|
-| **Claude Code + Claude Opus 4.6** | **有 Claude Opus 4.6（推荐）** |
-| **Claude Code + K2.5 + Frontend Design Skill** | **没有 Claude Opus 4.6** |
+| **Claude Code + Claude Opus 5.6 / 5.5** | **有 Claude Opus 5.6 / 5.5（推荐）** |
+| **Claude Code + K2.5 + Frontend Design Skill** | **没有 Claude Opus 5.6 / 5.5** |
 
 > **前端效果不好，就换更适合前端的组合，不要跟工具硬较劲。**
 
@@ -1043,7 +1047,7 @@ Codex 越能干，越要养成基本的代码管理习惯。尤其是小白，�
 | 对比项 | Codex | Claude Code |
 |--------|-------|-------------|
 | **开发商** | **OpenAI** | **Anthropic** |
-| **核心模型** | **GPT-6.3 Astra（最新旗舰）/ GPT-5.6 Sol / Terra / Luna / GPT-5.3-codex（历史）** | **Claude Opus 4.6** |
+| **核心模型** | **GPT-6.3 Astra（2026-12 最新旗舰）/ GPT-5.6 Sol / Terra / Luna / GPT-5.3-codex（历史）** | **Claude Opus 5.6 / 5.5** |
 | **界面** | ✅ **图形化** | **命令行** |
 | **Skills 管理** | ✅ **图形化界面** | **命令行为主** |
 | **定时任务** | ✅ **支持** | **需要自己配置** |
@@ -1064,6 +1068,7 @@ Codex 越能干，越要养成基本的代码管理习惯。尤其是小白，�
 |------|------|
 | **`/plan`** | **进入规划模式** |
 | **`/status`** | **查看用量和剩余额度** |
+| **`/model`** | **切换模型（选用 GPT-6.3 Astra）** |
 
 ---
 
